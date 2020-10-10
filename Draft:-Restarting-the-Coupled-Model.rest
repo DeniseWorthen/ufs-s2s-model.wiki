@@ -1,19 +1,26 @@
-
 .. list-table:: Restart Control Parameters and Settings
-   : widths: 40 40 40 40 40 
-   : header-rows: 1
+   :widths: 40 40 40 40 40 40
+   :header-rows: 1
    
-* -
-  - FV3
-  - MOM6
-  - CICE6
-  - CMEPS
-  - WW3
-* - restart control: creating restart during model run
-  - model_configure: restart_interval give value in hours or set 0 to write restart only at end
-  - nems.configure: restart_n and restart_option
-  - nems.configure: restart_n and restart_option
-  - nems.configure: restart_n and restart_option
+   * - 
+     - FV3
+     - MOM6
+     - CICE6
+     - CMEPS
+     - WW3
+   * - restart control: creating restart during model run
+     - model_configure: restart_interval give value in hours or set 0 to write restart only at end
+     - nems.configure: restart_n and restart_option
+     - nems.configure: restart_n and restart_option
+     - nems.configure: restart_n and restart_option
+     - 
+   * - filenames:
+     - timestamp.filename.nc for intermediate, filename.nc for final
+     - MOM.res.timestampX.nc for intermediate, MOM.resX.nc for final; X = none, _1,_2 etc depending on file size.
+
+
+
+
 
 
 
