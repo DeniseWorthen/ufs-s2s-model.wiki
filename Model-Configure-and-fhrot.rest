@@ -6,5 +6,5 @@ Model Configure and fhrot
    :widths: 80 80
    :header-rows: 1
 
-   * - 1 day run: 2012-01-01-00 → 2012-01-02-00
-     - 1 day run: 2012-01-02-00 → 2012-01-03-00
+   * - 1 day run: 2012-01-01-00 to 2012-01-02-00
+     - 1 day run: 2012-01-02-00 to 2012-01-03-00
