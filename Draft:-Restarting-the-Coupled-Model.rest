@@ -1,19 +1,36 @@
 This is the start of the instructions.
 
 
-Producing component restarts
+    +------------------+------------+------------+------------+------------+------------+
+    |                  |   FV3      |   MOM6     |   CICE6    |   CMEPS    |   WW3      |
+    +------------------+------------+------------+------------+------------+------------+
+    | restart control: |            |            |            |            |            |
+    | creating restart |            |            |            |            |            |
+    | during model run |            |            |            |            |            |
+    +------------------+------------+------------+------------+------------+------------+
+
+
+
+
+
+
+
+Producing restarts
 ############################
 
 FV3
-***
-FV3 will write a restart at the ``restart_interval`` (in hours) given in ``model_configure``
+-----
+Use restart_interval in ``model_configure``. Set to 0 or fhmax to write a single restart at the end of the integration. To write restarts at some interval during the integration, for example every 48 hours, set restart_interval to 48. Restarts are written to the ``RESTART`` subdirectory.
 
-CMEPS, CICE6, MOM6
-*******************
+CMEPS, CICE6 and MOM6
+---------------------
+Use restart_n and restart_option in ``nems.configure``. For example, restart_n=48, restart_option=nhours will write restarts every for all three components every 48 hours. Restarts are written to the ``RESTART`` subdirectory.
 
-CMEPS, CICE6 and MOM6 will write a restart using the ``nems.configure`` setting of ``restart_n`` and ``restart_option``.
-
-For example, ``restart_n = 1``, ``restart_option = nhours`` will produce restarts every 1 hour.
+.. note:: Both FV3 and MOM6 will write intermediate restarts pre-pended with a timestamp, for example ``timestamp.MOM.res.nc``. Final restarts are written with no timestamp. Both CMEPS and CICE6 write all restarts with timestamped file names, for example CMEPS will write restarts as ``ufs.s2s.cpl.r.timestamp.nc``.
 
 WW3
-***
+------
+
+Reading restarts
+############################
+
