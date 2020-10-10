@@ -33,7 +33,7 @@ Restart Control Parameters and Settings
    * - restart read location
      - INPUT
      - INPUT: use *rpointer.cpl* in run directory to specify filename and location
-     - INPUT
+     - INPUT: Controlled in ``MOM_input_nml`` (located in input.nml) using **restart_input_dir** = 'INPUT/'
      - INPUT: use *ice.restart_file* in run directory to specify filename and location
      - 
    * - restart trigger
