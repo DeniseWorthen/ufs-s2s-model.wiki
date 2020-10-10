@@ -88,11 +88,16 @@ Model Configure and fhrot
         restart_interval:        24
         fhrot:                   24
 
-   * - 
+   * - In ``nems.configure``, set::
+
+        stop_n = 24
+        restart_n = 24
+        restart_option = nhours
+
      - In ``nems.configure``, set::
 
-        stop_n = 12
-        restart_n = 12
+        stop_n = 24
+        restart_n = 24
         restart_option = nhours
 
 
