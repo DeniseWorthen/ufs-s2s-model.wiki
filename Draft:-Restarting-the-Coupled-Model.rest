@@ -39,12 +39,12 @@ Restart Control Parameters and Settings
    * - restart trigger
      - Set **fhrot** as described below and set ``input.nml`` parameters:
 
-         * **warm_start** =.T. 
-         * **make_nh** =.T.
-         * **na_init** = 0
-         * **external_ic** = F
-         * **nggps_ic** = F
-         * **mountain** = .T.  
+       * **warm_start** =.T. 
+       * **make_nh** =.T.
+       * **na_init** = 0
+       * **external_ic** = F
+       * **nggps_ic** = F
+       * **mountain** = .T.  
 
      - in ``nems.configure``, set **start_type** = continue
      - in ``MOM_input_nml`` (located in ``input.nml``). Set **input_filename** ='r'. MOM6 will expect a restart file with root name *MOM.res* in INPUT
