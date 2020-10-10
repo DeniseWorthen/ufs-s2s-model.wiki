@@ -8,9 +8,9 @@ Restart Control Parameters and Settings
    
    * - 
      - FV3
+     - CMEPS
      - MOM6
      - CICE6
-     - CMEPS
      - WW3
    * - restart control: creating a restart during model run
      - ``model_configure``: **restart_interval** gives value in hours or set 0 to write restart only at the end
@@ -18,76 +18,29 @@ Restart Control Parameters and Settings
      - ``nems.configure``: **restart_n** and **restart_option**
      - ``nems.configure``: **restart_n** and **restart_option**
      - 
-   * - filenames
+   * - restart filenames
      - intermediate restarts are named *timestamp.filename.nc*. Final restarts are named *filename.nc*
+     - *ufs.s2s.cpl.r.timestamp.nc*
      - intermediate restarts are named *MOM.res.timestampX.nc*, where X=(none,_1,_2 etc) depending on file size. Final restarts are named *MOM.resX.nc* 
      - *iced_timestamp.nc*
-     - *ufs.s2s.cpl.r.timestamp.nc*
      - 
    * - restart write location
      - RESTART
-     - RESTART
-     - RESTART
      - use case_name in ``nems.configure``. Set case_name = ./RESTART/ufs.s2s to have restarts written to RESTART 
+     - RESTART
+     - RESTART
      - 
    * - restart read location
      - INPUT
+     - INPUT: use *rpointer.cpl* in run directory to specify filename and location
      - INPUT
-     - INPUT: use *ice.restart_file* to specify filename and location
-     - INPUT: use *rpointer.cpl* to specify filename and location
+     - INPUT: use *ice.restart_file* in run directory to specify filename and location
      - 
    * - restart trigger
-     - set by 5 ``input.nml`` parameters:  Use **fhrot** (see details below). 
+     - set by 5 ``input.nml`` parameters:  Set **fhrot** as described below. 
+     - ``nems.configure``, set **start_type = continue**
+     -
+     -
+     -
 
-
-
-
-
-This is the start of the instructions.
-
-
-    +------------------+------------+------------+------------+------------+------------+
-    |                  |   FV3      |   MOM6     |   CICE6    |   CMEPS    |   WW3      |
-    +------------------+------------+------------+------------+------------+------------+
-    |restart control:  |            |            |            |            |            |
-    |creating a restart|            |            |            |            |            |
-    |during a run      |            |            |            |            |            |
-    +------------------+------------+------------+------------+------------+------------+
-    |filenames         |            |            |            |            |            |
-    |                  |            |            |            |            |            |
-    |                  |            |            |            |            |            |
-    +------------------+------------+------------+------------+------------+------------+
-    |restart           |            |            |            |            |            |
-    |write             |            |            |            |            |            |
-    |location          |            |            |            |            |            |
-    +------------------+------------+------------+------------+------------+------------+
-    | restart          |            |            |            |            |            |
-    | read             |            |            |            |            |            |
-    | location         |            |            |            |            |            |
-    +------------------+------------+------------+------------+------------+------------+
-    | restart          |            |            |            |            |            |
-    | trigger          |            |            |            |            |            |
-    |                  |            |            |            |            |            |
-    +------------------+------------+------------+------------+------------+------------+
-
-
-
-Producing restarts
-############################
-
-FV3
------
-Use restart_interval in ``model_configure``. Set to 0 or fhmax to write a single restart at the end of the integration. To write restarts at some interval during the integration, for example every 48 hours, set restart_interval to 48. Restarts are written to the ``RESTART`` subdirectory.
-
-CMEPS, CICE6 and MOM6
----------------------
-Use restart_n and restart_option in ``nems.configure``. For example, restart_n=48, restart_option=nhours will write restarts every for all three components every 48 hours. Restarts are written to the ``RESTART`` subdirectory.
-
-.. note:: Both FV3 and MOM6 will write intermediate restarts pre-pended with a timestamp, for example ``timestamp.MOM.res.nc``. Final restarts are written with no timestamp. Both CMEPS and CICE6 write all restarts with timestamped file names, for example CMEPS will write restarts as ``ufs.s2s.cpl.r.timestamp.nc``.
-
-WW3
-------
-
-Reading restarts
-############################
 
