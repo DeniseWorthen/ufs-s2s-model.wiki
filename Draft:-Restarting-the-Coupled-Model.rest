@@ -37,7 +37,7 @@ Restart Control Parameters and Settings
      - INPUT: use *ice.restart_file* in run directory to specify filename and location
      - 
    * - restart trigger
-     - set by 5 ``input.nml`` parameters:  **warm_start** = TSet **fhrot** as described below. 
+     - set by 5 ``input.nml`` parameters:  **warm_start** = .T., **make_nh** = .T., **na_init** = 0, **external_ic** = F, **nggps_ic** = F, **mountain** = .T. Set **fhrot** as described below. 
      - ``nems.configure``, set **start_type** = continue
      - use ``MOM_input_nml`` from in input.nml; if **input_filename** ='r', MOM6 will expect a restart file with root name *MOM.res* in INPUT
      - set **runtype** ='continue' and **use_restart_time** =.true. in ``ice_in``
