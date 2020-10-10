@@ -93,12 +93,14 @@ Model Configure and fhrot
         stop_n = 24
         restart_n = 24
         restart_option = nhours
+        start_type = startup
 
      - In ``nems.configure``, set::
 
         stop_n = 24
         restart_n = 24
         restart_option = nhours
+        start_type = continue
 
 
        
