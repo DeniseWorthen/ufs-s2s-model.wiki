@@ -3,7 +3,7 @@ Restart Control Parameters and Settings
 ****************************************
 
 .. list-table:: 
-   :widths: 40 50 40 40 40 40
+   :widths: 40 50 50 50 50 50
    :header-rows: 1
    
    * - 
