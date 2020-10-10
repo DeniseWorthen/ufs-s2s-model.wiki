@@ -9,14 +9,23 @@
      - CMEPS
      - WW3
    * - restart control: creating restart during model run
-     - model_configure: restart_interval give value in hours or set 0 to write restart only at end
-     - nems.configure: restart_n and restart_option
+     - model_configure: restart_interval gives value in hours or set 0 to write restart only at end
+     - nems.configure: restart_n and restart_option (e.g. restart_n = 48, restart_option = nhours)
      - nems.configure: restart_n and restart_option
      - nems.configure: restart_n and restart_option
      - 
-   * - filenames:
+   * - filenames
      - timestamp.filename.nc for intermediate, filename.nc for final
      - MOM.res.timestampX.nc for intermediate, MOM.resX.nc for final; X = none, _1,_2 etc depending on file size.
+     - iced_timestamp.nc
+     - ufs.s2s.cpl.r.timestamp.nc
+     - 
+   * - restart write location
+     - RESTART
+     - RESTART
+     - RESTART
+     - RESTART
+     - 
 
 
 
