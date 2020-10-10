@@ -13,7 +13,7 @@ Restart Control Parameters and Settings
      - CICE6
      - WW3
    * - restart control: creating a restart during model run
-     - ``model_configure``: **restart_interval** gives value in hours or set 0 to write restart only at the end
+     - ``model_configure``: **restart_interval** gives value in hours. Set 0 to write a restart only at the end.
      - ``nems.configure``: **restart_n** and **restart_option**. For example, use restart_n = 48 and restart_option = nhours to write a restart every 48 hours
      - ``nems.configure``: **restart_n** and **restart_option**
      - ``nems.configure``: **restart_n** and **restart_option**
@@ -26,9 +26,9 @@ Restart Control Parameters and Settings
      - 
    * - restart write location
      - RESTART
-     - use case_name in ``nems.configure``. Set **case_name** = ./RESTART/ufs.s2s to have restarts written to RESTART 
-     - RESTART
-     - RESTART
+     - RESTART. Controlled in ``nems.configure`` using **case_name** = ./RESTART/ufs.s2s
+     - RESTART. Controlled in ``MOM_input_nml`` (located in input.nml) using **restart_output_dir** = 'RESTART/'
+     - RESTART. Controlled in ``ice_in``, using **restart_dir** = ./RESTART
      - 
    * - restart read location
      - INPUT
@@ -47,8 +47,8 @@ Restart Control Parameters and Settings
         mountain = .T.  
 
      - in ``nems.configure``, set **start_type** = continue
-     - in ``MOM_input_nml`` (located in ``input.nml``). Set **input_filename** ='r'. MOM6 will expect a restart file with root name *MOM.res* in INPUT
-     - set **runtype** ='continue' and **use_restart_time** =.true. in ``ice_in``
+     - in ``MOM_input_nml`` (located in input.nml). Set **input_filename** ='r'. MOM6 will expect a restart file with root name *MOM.res* in INPUT
+     - in ``ice_in``, set **runtype** ='continue' and **use_restart_time** =.true. 
      -
 
 ******************************
