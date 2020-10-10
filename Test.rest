@@ -11,3 +11,20 @@
    * - Row 2, column 1
      - Row 2, column 2
      - Row 2, column 3
+
+.. list-table:: Restart Control Parameters and Settings
+   :widths: 40 40 40 40 40 40
+   :header-rows: 1
+   
+   * - X
+     - FV3
+     - MOM6
+     - CICE6
+     - CMEPS
+     - WW3
+   * - restart control: creating restart during model run
+     - model_configure: restart_interval give value in hours or set 0 to write restart only at end
+     - nems.configure: restart_n and restart_option
+     - nems.configure: restart_n and restart_option
+     - nems.configure: restart_n and restart_option
+     - 
