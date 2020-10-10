@@ -1,4 +1,8 @@
-.. list-table:: Restart Control Parameters and Settings
+****************************************
+Restart Control Parameters and Settings
+****************************************
+
+.. list-table:: 
    :widths: 40 40 40 40 40 40
    :header-rows: 1
    
@@ -8,26 +12,32 @@
      - CICE6
      - CMEPS
      - WW3
-   * - restart control: creating restart during model run
-     - model_configure: restart_interval gives value in hours or set 0 to write restart only at end
-     - nems.configure: restart_n and restart_option (e.g. restart_n = 48, restart_option = nhours)
-     - nems.configure: restart_n and restart_option
-     - nems.configure: restart_n and restart_option
+   * - restart control: creating a restart during model run
+     - ``model_configure``: **restart_interval** gives value in hours or set 0 to write restart only at the end
+     - ``nems.configure``: **restart_n** and **restart_option**. For example, use restart_n = 48 and restart_option = nhours to write a restart every 48 hours
+     - ``nems.configure``: **restart_n** and **restart_option**
+     - ``nems.configure``: **restart_n** and **restart_option**
      - 
    * - filenames
-     - timestamp.filename.nc for intermediate, filename.nc for final
-     - MOM.res.timestampX.nc for intermediate, MOM.resX.nc for final; X = none, _1,_2 etc depending on file size.
-     - iced_timestamp.nc
-     - ufs.s2s.cpl.r.timestamp.nc
+     - intermediate restarts are named *timestamp.filename.nc*. Final restarts are named *filename.nc*
+     - intermediate restarts are named *MOM.res.timestampX.nc*, where X=(none,_1,_2 etc) depending on file size. Final restarts are named *MOM.resX.nc* 
+     - *iced_timestamp.nc*
+     - *ufs.s2s.cpl.r.timestamp.nc*
      - 
    * - restart write location
      - RESTART
      - RESTART
      - RESTART
-     - RESTART
+     - use case_name in ``nems.configure``. Set case_name = ./RESTART/ufs.s2s to have restarts written to RESTART 
      - 
-
-
+   * - restart read location
+     - INPUT
+     - INPUT
+     - INPUT: use *ice.restart_file* to specify filename and location
+     - INPUT: use *rpointer.cpl* to specify filename and location
+     - 
+   * - restart trigger
+     - set by 5 ``input.nml`` parameters:  Use **fhrot** (see details below). 
 
 
 
