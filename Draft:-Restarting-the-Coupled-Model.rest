@@ -13,7 +13,7 @@ Restart Control Parameters and Settings
      - CICE6
      - WW3
    * - restart control: creating a restart during model run
-     - ``model_configure``: **restart_interval** gives value in hours. Set 0 to write a restart only at the end.
+     - ``model_configure``: **restart_interval**. Give the value in hours. Set 0 to write a restart only at the end.
      - ``nems.configure``: **restart_n** and **restart_option**. For example, use restart_n = 48 and restart_option = nhours to write a restart every 48 hours
      - ``nems.configure``: **restart_n** and **restart_option**
      - ``nems.configure``: **restart_n** and **restart_option**
