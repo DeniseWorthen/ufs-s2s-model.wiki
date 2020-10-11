@@ -32,9 +32,9 @@ Restart Control Parameters and Settings
      - 
    * - restart read location
      - INPUT
-     - INPUT: use *rpointer.cpl* in run directory to specify filename and location
-     - INPUT: Controlled in ``MOM_input_nml`` (located in input.nml) using **restart_input_dir** = 'INPUT/'
-     - INPUT: use *ice.restart_file* in run directory to specify filename and location
+     - INPUT. Use *rpointer.cpl* in run directory to specify filename and location
+     - INPUT. Use **restart_input_dir** in ``MOM_input_nml`` (located in input.nml) to specify location
+     - INPUT. Use *ice.restart_file* in run directory to specify filename and location
      - 
    * - restart trigger
      - Set **fhrot** as described below and set ``input.nml`` parameters::
@@ -46,9 +46,9 @@ Restart Control Parameters and Settings
         nggps_ic = F
         mountain = .T.  
 
-     - in ``nems.configure``, set **start_type** = continue
-     - in ``MOM_input_nml`` (located in input.nml). Set **input_filename** ='r'. MOM6 will expect a restart file with root name *MOM.res* in INPUT
-     - in ``ice_in``, set **runtype** ='continue' and **use_restart_time** =.true. 
+     - Set **start_type** = continue in ``nems.configure`` 
+     - Set **input_filename** ='r' in ``MOM_input_nml`` (located in input.nml). MOM6 will expect a restart file with root name *MOM.res* in INPUT
+     - Set **runtype** ='continue' and **use_restart_time** =.true. in ``ice_in``
      -
 
 ******************************
