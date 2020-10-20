@@ -14,16 +14,19 @@ When running in debug mode, the wall clock time will need to be adjusted. For ex
 Changing the number of PEs for FV3
 ######################################
 
-Changes are required in both ``input.nml`` and ``model_configure``. The definitions of variables and file where they are located:
+Changes are required in both ``model_configure``::
 
-.. code-block::
 
-   TASKS = total number of all tasks for all components (model_configure)
-   layout = INPES, JNPES is the layout of pets on each task in the x & y directions (input.nml)
-   ntiles is the number of tiles, typically 6 (input.nml)
-   quilting true/false variable to use writer cores for FV3GFS (model_configure)
-   write_groups is the number of write groups for FV3GFS (model_configure)
-   write_tasks_per_group is the number of tasks per FV3GFS write group, a multiple of ntiles (model_configure)
+       TASKS: total number of all tasks for all components 
+       quilting: true/false variable to use writer cores for FV3GFS 
+       write_groups: the number of write groups for FV3GFS 
+       write_tasks_per_group: the number of tasks per FV3GFS write group, a multiple of ntiles 
+
+and in ``input.nml`` ::
+
+     
+      layout: INPES, JNPES, the layout of pets on each task in the x & y directions
+      ntiles: the number of tiles, typically 6
 
 
 The number of FV3 tasks is then given by:
