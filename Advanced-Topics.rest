@@ -9,7 +9,7 @@ To compile the coupled model in debug mode, compile using the DEBUG=Y. See ``tes
 
 The DEBUG=Y flag will set both the ESMF debug library as well as component level debug flags. The debug versions of the Intel MPI library are included by adding *-link_mpi=dbg*_ (or *-link_mpi=dbg_mt* for multi-threaded applications) to the debug settings for the coupled model. This allows the wrappers use the debug versions of the MPI library.
 
-When running in debug mode, the wall clock time will need to be adjusted. For example, to run the C96mx100 6hr debug case on hera, the wall clock time should be set to 1 hour.
+When running in debug mode, the wall clock time will need to be adjusted. For example, to run the C96mx100 (C96 UFSAtm, 1 deg MOM6-CICE6) 6hr debug case on hera, the wall clock time should be set to 1 hour.
 
 Changing the number of PEs for FV3
 ######################################
